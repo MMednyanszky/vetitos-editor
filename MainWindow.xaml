@@ -1,0 +1,43 @@
+<Window x:Class="Enekszerkeszto.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Width="900" Height="620" FontSize="14" WindowStartupLocation="CenterScreen">
+  <Window.CommandBindings>
+    <CommandBinding Command="New" Executed="Uj"/>
+    <CommandBinding Command="Open" Executed="Megnyit"/>
+    <CommandBinding Command="Save" Executed="Mentes"/>
+    <CommandBinding Command="SaveAs" Executed="MentesMaskent"/>
+  </Window.CommandBindings>
+  <DockPanel Margin="8">
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button Command="New" Content="Új fájl" Padding="10,4"/>
+      <Button Command="Open" Content="Megnyitás…" Padding="10,4" Margin="6,0"/>
+      <Button Command="Save" Content="Mentés" Padding="10,4"/>
+      <Button Command="SaveAs" Content="Mentés másként…" Padding="10,4" Margin="6,0"/>
+    </WrapPanel>
+    <Expander DockPanel.Dock="Bottom" Header="Elválasztók (\n, \t, \\, \uXXXX is írható)" Margin="0,8,0,0">
+      <WrapPanel Margin="0,6">
+        <TextBlock Text="Sor "/><TextBox x:Name="SorE" Width="60" Text="/"/>
+        <TextBlock Text="   Versszak "/><TextBox x:Name="VersE" Width="60" Text="|"/>
+        <TextBlock Text="   Ének "/><TextBox x:Name="EnekE" Width="60" Text="#"/>
+      </WrapPanel>
+    </Expander>
+    <DockPanel Width="260">
+      <TextBox x:Name="Kereso" DockPanel.Dock="Top" TextChanged="Keres" ToolTip="Keresés számra vagy szövegre"/>
+      <UniformGrid DockPanel.Dock="Bottom" Columns="2">
+        <Button Content="Új ének" Click="Hozzaad"/>
+        <Button Content="Törlés" Click="Torol"/>
+      </UniformGrid>
+      <ListBox x:Name="Lista" DisplayMemberPath="Cim" SelectionChanged="Valaszt" Margin="0,6"/>
+    </DockPanel>
+    <DockPanel x:Name="Szerkeszto" Margin="10,0,0,0" IsEnabled="False">
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+        <TextBlock Text="Sorszám " VerticalAlignment="Center"/>
+        <TextBox x:Name="Szam" Width="70" MaxLength="4" TextChanged="Modosit"/>
+      </StackPanel>
+      <TextBlock DockPanel.Dock="Top" Margin="0,6" Text="Minden sor külön sorba kerüljön, a versszakok közé hagyj üres sort."/>
+      <TextBox x:Name="Szoveg" AcceptsReturn="True" FontSize="18" Padding="8"
+               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextChanged="Modosit"/>
+    </DockPanel>
+  </DockPanel>
+</Window>
